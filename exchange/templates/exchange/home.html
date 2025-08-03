@@ -1,0 +1,15 @@
+<h1>📚 Community BookSwap</h1>
+<a href="{% url 'add_book' %}">➕ Add Your Book</a>
+<hr>
+{% for book in books %}
+  <div>
+    <h3>{{ book.title }} by {{ book.author }}</h3>
+    <p>Condition: {{ book.condition }}</p>
+    <p>Owner: {{ book.owner }}</p>
+    {% if book.photo %}
+      <img src="{{ book.photo.url }}" width="150">
+    {% endif %}
+    <p><a href="{% url 'request_swap' book.id %}">📩 Request Swap</a></p>
+  </div>
+  <hr>
+{% endfor %}
