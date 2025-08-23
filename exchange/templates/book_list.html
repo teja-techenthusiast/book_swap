@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Available Books</h2>
+<div class="row">
+  {% for book in books %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      {% if book.cover %}
+        <img src="{{ book.cover.url }}" class="card-img-top" alt="{{ book.title }}">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ book.title }}</h5>
+        <p class="card-text">by {{ book.author }}</p>
+        <a href="{% url 'request_swap' book.id %}" class="btn btn-primary">Request Swap</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No books available.</p>
+  {% endfor %}
+</div>
+{% endblock %}

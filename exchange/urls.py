@@ -2,7 +2,10 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('add/', views.add_book, name='add_book'),
-    path('request/<int:book_id>/', views.request_swap, name='request_swap'),
+    path("", views.book_list, name="book_list"),
+    path("my-books/", views.my_books, name="my_books"),
+    path("add-book/", views.add_book, name="add_book"),
+    path("request-swap/<int:book_id>/", views.request_swap, name="request_swap"),
+    path("requested-swaps/", views.requested_swaps, name="requested_swaps"),
+    path("signup/", views.signup, name="signup"),   # 🔥 new signup route
 ]

@@ -1,12 +1,16 @@
 from django import forms
-from .models import Book, SwapRequest
+from .models import Book
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
 
 class BookForm(forms.ModelForm):
     class Meta:
         model = Book
-        fields = ['title', 'author', 'condition', 'photo', 'owner']
+        fields = ["title", "author", "description", "cover"]
 
-class SwapRequestForm(forms.ModelForm):
+class SignUpForm(UserCreationForm):
+    email = forms.EmailField(required=True)
+
     class Meta:
-        model = SwapRequest
-        fields = ['requester_name', 'message']
+        model = User
+        fields = ["username", "email", "password1", "password2"]

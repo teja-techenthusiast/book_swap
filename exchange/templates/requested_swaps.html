@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Swap Requests</h2>
+<ul class="list-group">
+  {% for swap in swaps %}
+    <li class="list-group-item">
+      {{ swap.from_user.username }} requested to swap <b>{{ swap.book.title }}</b>
+      <span class="badge bg-info">{{ swap.status }}</span>
+    </li>
+  {% empty %}
+    <p>No requests yet.</p>
+  {% endfor %}
+</ul>
+{% endblock %}
