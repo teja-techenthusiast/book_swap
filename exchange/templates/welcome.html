@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-top: 50px;">
+    <h1>📚 Welcome to BookSwap! 📚</h1>
+    <p style="font-size: 18px; margin-top: 10px;">
+        Here you can exchange your favorite books with others.
+    </p>
+
+    <!-- Your Book GIF -->
+    <img src="https://media.tenor.com/gqaAfNY28isAAAAM/reading-read.gif" 
+         alt="Book GIF" 
+         style="max-width: 400px; margin-top: 20px; border-radius: 10px;">
+
+    <div style="margin-top: 30px;">
+        <a href="{% url 'book_list' %}" class="btn btn-primary btn-lg">
+            Browse Books
+        </a>
+    </div>
+</div>
+{% endblock %}

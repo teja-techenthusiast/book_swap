@@ -49,3 +49,6 @@ def request_swap(request, book_id):
 def requested_swaps(request):
     swaps = SwapRequest.objects.filter(to_user=request.user)
     return render(request, "requested_swaps.html", {"swaps": swaps})
+
+def welcome(request):
+    return render(request, 'welcome.html')
